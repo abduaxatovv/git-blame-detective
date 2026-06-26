@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3efe4;
+  --paper-raised: #ece5d4;
+  --ink: #1c1b19;
+  --ink-soft: #4a463e;
+  --redact: #b33a3a;
+  --redact-soft: #d8a6a0;
+  --closed: #2d5c4a;
+  --closed-soft: #a9c2b6;
+  --sepia: #8a8275;
+  --line: #d8cfb8;
+
+  --font-display: "Special Elite", monospace;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  background-image:
+    radial-gradient(ellipse at top left, rgba(0,0,0,0.04), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.012) 0px, rgba(0,0,0,0.012) 1px, transparent 1px, transparent 3px);
+}
+
+::selection {
+  background: var(--redact);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--redact);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
